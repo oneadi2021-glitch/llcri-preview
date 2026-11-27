@@ -202,9 +202,9 @@
     .situ .btn{margin-top:auto;align-self:flex-start}
 
     /* 로엘 소개 */
-    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+    .about-grid{display:grid;grid-template-columns:400px 1fr;gap:88px;align-items:center;max-width:1120px}
     .about-ph{margin:0}
-    .about-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;border-radius:20px}
+    .about-ph img{width:100%;height:auto;border-radius:20px;box-shadow:0 24px 60px -30px rgba(0,0,0,.35)}
     .about-ph figcaption{margin-top:14px;font-size:var(--fs-sm);color:var(--mute)}
     .about-pts{margin:32px 0 36px;border-top:1px solid var(--ink)}
     .about-pts li{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
@@ -473,6 +473,7 @@
       .nums li{padding-top:32px;padding-bottom:32px}
       .nums li:nth-child(-n+2){border-bottom:1px solid var(--line)}
       .when-grid,.about-grid,.consult-grid,.media-grid{grid-template-columns:1fr;gap:40px}
+      .about-ph{max-width:360px;margin:0 auto}
       .case-grid{grid-template-columns:repeat(2,1fr)}
       .law-track{grid-auto-columns:calc((100% - 24px)/2)}
       .steps{grid-template-columns:repeat(2,1fr);gap:48px 28px;padding:48px 32px}
@@ -513,6 +514,7 @@
       .answer,.situ{padding:32px 22px;border-radius:16px}
       .situ .btn{align-self:stretch}
       .about-pts li{gap:14px}
+      .about-ph{max-width:300px;margin:0 auto}
       .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 24px;padding:0 16px}
       .tabs::-webkit-scrollbar{display:none}
       .tab{flex:none;height:42px;padding:0 18px;font-size:14px}
@@ -622,8 +624,7 @@
   <section id="about" class="sec" aria-labelledby="about-title">
     <div class="wrap about-grid">
       <figure class="about-ph">
-        <img src="./images/site/etc/award-photo.webp" alt="로엘법무법인 포브스코리아 2026 고객신뢰도 1위 프리미엄 브랜드 시상식" width="430" height="376" loading="lazy">
-        <figcaption>포브스코리아 2026 고객신뢰도 1위 프리미엄 브랜드 · 법률서비스 부문</figcaption>
+        <img src="./images/site/etc/award-poster.webp" alt="포브스코리아 2026 고객신뢰도 1위 프리미엄 브랜드 법률서비스 부문 수상, 로엘법무법인" width="650" height="957" loading="lazy">
       </figure>
       <div class="about-tx">
         <h2 id="about-title">전국 23개 사무소,<br>하나의 원펌(One-Firm)으로 움직입니다</h2>
