@@ -155,14 +155,25 @@
     .gnb-cta a{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:10px;font-size:18px;font-weight:700}
     .gnb-cta .t{background:#366AB5}.gnb-cta .k{background:#292B2F}
     .gnb-x:focus:not(:focus-visible),.hd-menu:focus:not(:focus-visible){outline:0}
+    .gnb-dim{display:none}
     @media (min-width:1025px){
       .hd-menu{display:block;margin-left:-4px}
-      #hd:not(.solid) .hd-menu i{background:#fff}
-      .gnb-top,.gnb ol,.gnb-cta{width:100%;max-width:var(--max);margin-left:auto;margin-right:auto}
-      .gnb ol{display:grid;grid-template-columns:repeat(3,1fr);column-gap:56px;padding-top:40px}
-      .gnb li a{font-size:26px;padding:24px 0}
-      .gnb-cta{grid-template-columns:320px 220px;justify-content:start;padding-top:40px;padding-bottom:56px}
-      .gnb-cta a{min-height:64px;font-size:20px}
+      .hd-menu i{transition:transform .2s,opacity .2s,background-color .25s}
+      .hd-menu[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+      .hd-menu[aria-expanded="true"] i:nth-child(2){opacity:0}
+      .hd-menu[aria-expanded="true"] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+      html.gnb-lock,html.gnb-lock body{overflow:visible}
+      .gnb{top:96px;bottom:auto;overflow:visible;background:#fff;color:var(--ink);border-top:1px solid var(--line);box-shadow:0 24px 40px -24px rgba(20,35,90,.35);transform:translateY(-8px);transition:opacity .2s,visibility .2s,transform .2s}
+      .gnb.open{transform:none}
+      .gnb-top{display:none}
+      .gnb-dim{display:block;position:fixed;left:0;right:0;top:96px;bottom:0;z-index:59;background:rgba(10,16,40,.45);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+      html.gnb-lock .gnb-dim{opacity:1;visibility:visible}
+      .gnb nav,.gnb-cta{width:100%;max-width:var(--max);margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
+      .gnb ol{display:grid;grid-template-columns:repeat(4,1fr);column-gap:40px;padding:28px 0 8px}
+      .gnb li a{font-size:19px;padding:15px 0;border-bottom:1px solid var(--line);transition:color .15s}
+      .gnb li a:hover,.gnb li a.on{color:var(--blue)}
+      .gnb-cta{display:flex;gap:10px;padding-top:20px;padding-bottom:32px}
+      .gnb-cta a{min-height:52px;padding:0 28px;font-size:17px;color:#fff}
     }
 
     /* 첫 화면 */
@@ -502,6 +513,7 @@
       .hd-nav{display:none}
       .hd-menu{display:block}
       .hd-call{margin-left:auto}
+      .gnb ol{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
       .nums-in{grid-template-columns:repeat(2,1fr)}
       .nums li:nth-child(3){border-left:0;padding-left:0}
       .nums li{padding-top:32px;padding-bottom:32px}
@@ -535,6 +547,7 @@
       .hd{gap:10px}
       .gnb-top{height:66px}.gnb-top img{width:136px}
       .gnb li a{font-size:19px;padding:14px 0}
+      .gnb ol{grid-template-columns:1fr}
       #hero{background-position:64% center}
       .hero-in{min-height:min(calc(100svh - 58px),760px);padding-top:110px;padding-bottom:60px;justify-content:center}
       #hero h1{font-size:36px}
@@ -607,6 +620,7 @@
   </div>
 </header>
 
+<div class="gnb-dim" aria-hidden="true"></div>
 <div id="gnb" class="gnb" role="dialog" aria-modal="true" aria-label="전체 메뉴">
   <div class="gnb-top">
     <img src="./images/site/etc/header_logo_w.png" alt="로엘 법무법인" width="229" height="62">
@@ -1041,7 +1055,7 @@
 (function () {
   var TEL = '1600-9886';
   var hd = document.getElementById('hd');
-  function hdUpd() { hd.classList.toggle('solid', window.scrollY > 40); }
+  function hdUpd() { hd.classList.toggle('solid', window.scrollY > 40 || document.documentElement.classList.contains('gnb-lock')); }
   hdUpd(); window.addEventListener('scroll', hdUpd, { passive: true });
 
   var gnb = document.getElementById('gnb'), mBtn = hd.querySelector('.hd-menu');
@@ -1049,9 +1063,11 @@
     gnb.classList.toggle('open', open);
     mBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     document.documentElement.classList.toggle('gnb-lock', open);
+    hdUpd();
     if (open) gnb.querySelector('.gnb-x').focus(); else mBtn.focus({ preventScroll: true });
   }
-  mBtn.addEventListener('click', function () { gnbSet(true); });
+  mBtn.addEventListener('click', function () { gnbSet(!gnb.classList.contains('open')); });
+  document.querySelector('.gnb-dim').addEventListener('click', function () { gnbSet(false); });
   gnb.querySelector('.gnb-x').addEventListener('click', function () { gnbSet(false); });
   gnb.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { gnbSet(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && gnb.classList.contains('open')) gnbSet(false); });
